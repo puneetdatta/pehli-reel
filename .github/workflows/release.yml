@@ -1,0 +1,20 @@
+name: release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the builds and check them
+        run: |
+          get() { curl -sSfL -o "$2" "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t"; }
+          get 1LyCkCKw_zKtENWzXCnXvfBDAlCb-AFae PehliReel-windows.zip
+          get 1N0wKcNAd37M7qPNty7WB4sAzk3ksbrrG PehliReel-mac.zip
+          echo "5da284676fbb4985d6327c10a60d9a9ce06d3dcb637c022b6db8b294a6291b32  PehliReel-windows.zip" | sha256sum -c
+          echo "d348473ce4a33dcb5683b240c066957131d0a153a7b8d8bfe4eed07ce1993de2  PehliReel-mac.zip" | sha256sum -c
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.2.0 PehliReel-windows.zip PehliReel-mac.zip --repo "$GITHUB_REPOSITORY" --title "Pehli Reel 0.2.0 (test version)" --notes "Install steps are on the front page of this repository."
