@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pehli Reel</title>
+<style>
+:root{--bg:#0e0b16;--panel:#191425;--panel2:#221b33;--line:#352c4c;--ink:#f4f1fb;--mute:#a79fbd;
+--a:#ff5d73;--b:#ff9a3d;--ok:#3ddc97;--grad:linear-gradient(100deg,var(--a),var(--b));color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,#3a1f55 0,transparent 60%),radial-gradient(700px 500px at -10% 10%,#46182f 0,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,"Nirmala UI",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:18px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center}
+.logo::after{content:"";border-left:11px solid #fff;border-block:7px solid transparent;margin-left:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#ffffff08;border-radius:99px;padding:4px 12px;font-size:.82rem;color:var(--mute)}
+.chip b{color:var(--ok);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:0 24px 60px}
+h1{font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.08;margin:12px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1rem;margin:0 0 12px}
+.lead{color:var(--mute);margin:0 0 22px;max-width:60ch}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.drop{display:block;border:2px dashed #5a4b7e;border-radius:16px;padding:34px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--a);background:#ff5d7314}
+.drop strong{display:block;font-size:1.15rem}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.thumb{width:104px;cursor:grab}
+.thumb .pic{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.thumb video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.thumb .n{position:absolute;left:6px;top:6px;background:var(--grad);color:#fff;border-radius:99px;width:22px;height:22px;display:grid;place-items:center;font-size:.75rem;font-weight:700}
+.thumb .len{position:absolute;right:6px;bottom:6px;background:#000a;border-radius:6px;padding:0 6px;font-size:.75rem}
+.thumb .row{display:flex;justify-content:space-between;margin-top:4px}
+.thumb button{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;padding:2px 8px}
+.thumb button:hover{color:var(--ink)}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.look input,.seg input{position:absolute;opacity:0;pointer-events:none}
+.look{cursor:pointer;text-align:center;font-size:.82rem;color:var(--mute)}
+.look .demo{aspect-ratio:3/4;border-radius:12px;border:2px solid var(--line);background:linear-gradient(160deg,#5b4a7a,#2a2140 60%,#4a2338);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 4px;margin-bottom:4px;font-weight:800;color:#fff}
+.look input:checked+.demo{border-color:var(--a);box-shadow:0 0 0 3px #ff5d7344}
+.look input:focus-visible+.demo,.seg input:focus-visible+span{outline:2px solid var(--b)}
+.paper{background:#f2ebdc;color:#1a1226;font:italic 700 .8rem Georgia,serif;padding:2px 8px}
+.kar i{font-style:normal;opacity:.45}
+.yellow{color:#ffe500;-webkit-text-stroke:3px #000;paint-order:stroke fill;font-size:1.05rem}
+.white{-webkit-text-stroke:2px #000;paint-order:stroke fill}
+.box{background:#000b;padding:2px 8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{cursor:pointer}
+.seg span{display:block;border:1px solid var(--line);border-radius:99px;padding:6px 16px}
+.seg input:checked+span{background:var(--grad);border-color:transparent;color:#1b0a10;font-weight:700}
+.field{margin-top:16px}
+.field>b,.field>label{display:block;margin-bottom:6px;font-weight:600}
+input[type=text],select,input[type=file].plain{width:100%;font:inherit;color:inherit;background:#0f0c19;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.check{display:flex;gap:8px;align-items:center;cursor:pointer}
+details summary{cursor:pointer;color:var(--mute);margin-top:16px}
+.side{position:sticky;top:16px}
+.big{font-size:2rem;font-weight:800;line-height:1.1}
+.mute,small{color:var(--mute)}
+.go,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:var(--grad);color:#1b0a10}
+.go{width:100%;font-size:1.05rem;margin-top:14px}
+.go:disabled,.btn:disabled{opacity:.45;cursor:default}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.meter{height:10px;border-radius:99px;background:#0f0c19;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--grad);transition:width .8s}
+ul.plain{list-style:none;padding:0;margin:12px 0 0}
+ul.plain li{padding:4px 0}
+.making{max-width:560px;margin:30px auto;text-align:center}
+.stages{list-style:none;padding:0;margin:22px auto 0;max-width:300px;text-align:left}
+.stages li{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--mute)}
+.stages li::before{content:"";width:12px;height:12px;border-radius:99px;border:2px solid var(--line)}
+.stages li.now{color:var(--ink);font-weight:700}
+.stages li.now::before{border-color:var(--a);border-top-color:transparent;animation:spin .9s linear infinite}
+.stages li.past::before{background:var(--ok);border-color:var(--ok)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phones{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.phones figure{margin:0;width:min(250px,45%);text-align:center}
+.phones video{width:100%;aspect-ratio:9/16;border-radius:22px;border:6px solid #07050c;background:#000;box-shadow:0 12px 40px #0008}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.score{display:flex;gap:14px;margin-bottom:14px}
+.ring{flex:0 0 58px;height:58px;border-radius:99px;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),#0f0c19 0);position:relative;font-weight:800}
+.ring::before{content:"";position:absolute;inset:6px;background:var(--panel2);border-radius:99px}
+.ring span{position:relative}
+.score ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+.cap{display:flex;gap:8px;align-items:center;margin-top:6px}.cap small{flex:0 0 46px}
+.caps{max-height:360px;overflow:auto;padding-right:4px}
+.alert{border:1px solid var(--a);background:#ff5d7318;border-radius:12px;padding:10px 14px;margin-bottom:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="logo" aria-hidden="true"></span>Pehli Reel</div>
+<div class="chips"><span class="chip"><b>●</b> Videos stay on this computer</span><span class="chip" id="machine">Checking this computer…</span></div>
+</header>
+<main>
+<p class="alert" id="msg" role="alert" hidden></p>
+
+<div id="home">
+<h1>Record it your way. <span>Get a reel you can post.</span></h1>
+<p class="lead">Drop your raw clips. Your computer cuts the pauses, adds captions and tells you how to record better next time.</p>
+<form id="form" class="cols">
+<div>
+<section class="card">
+<h2>1. Your raw clips</h2>
+<label class="drop" id="drop"><strong>Drop videos here</strong><span class="mute">or click to choose · 1 to 5 clips</span>
+<input id="clips" type="file" accept="video/*" multiple></label>
+<div class="thumbs" id="thumbs"></div>
+<small id="orderhint" hidden>Drag or use the arrows to put clips in story order.</small>
+</section>
+<section class="card">
+<h2>2. The look</h2>
+<div class="looks">
+<label class="look"><input type="radio" name="style" value="story" checked><span class="demo"><span class="paper">Big idea</span><span class="kar">word <i>by word</i></span></span>Story</label>
+<label class="look"><input type="radio" name="style" value="bold"><span class="demo"><span></span><span class="yellow">BOLD</span></span>Bold</label>
+<label class="look"><input type="radio" name="style" value="clean"><span class="demo"><span></span><span class="white">Clean text</span></span>Clean</label>
+<label class="look"><input type="radio" name="style" value="boxed"><span class="demo"><span></span><span class="box">On a box</span></span>Boxed</label>
+</div>
+<div class="field"><b>Speed</b><div class="seg">
+<label><input type="radio" name="pace" value="fast"><span>Fast</span></label>
+<label><input type="radio" name="pace" value="" checked><span>Balanced</span></label>
+<label><input type="radio" name="pace" value="calm"><span>Calm</span></label></div></div>
+<div class="field"><b>Longest length</b><div class="seg">
+<label><input type="radio" name="max" value="30"><span>30 sec</span></label>
+<label><input type="radio" name="max" value="60" checked><span>60 sec</span></label>
+<label><input type="radio" name="max" value="90"><span>90 sec</span></label></div></div>
+<div class="field"><label for="hook">Opening line on screen (optional)</label><input id="hook" type="text" maxlength="80" placeholder="Left blank, your first words are used"></div>
+<div class="field"><label for="reference">Copy the style of a reel you like (optional)</label><input id="reference" class="plain" type="file" accept="video/*">
+<small>A reference sets the speed and adds text cards in its colour.</small></div>
+<details><summary>More settings</summary>
+<div class="field"><label for="language">Spoken language</label><select id="language"><option value="hi">Hindi / Hinglish</option><option value="en">English</option><option value="">Detect</option></select></div>
+<div class="field"><label for="model">Caption quality</label><select id="model"><option value="small">Quicker</option><option value="medium">Better captions, much slower</option></select></div>
+<div class="field"><label class="check"><input id="mirror" type="checkbox">Flip my video (writing in it looks backwards)</label></div>
+</details>
+</section>
+</div>
+<aside class="side">
+<section class="card">
+<h2>3. Make it</h2>
+<div class="mute">Time on this computer</div>
+<div class="big" id="eta">–</div>
+<small id="etanote">Add a clip to see the estimate.</small>
+<div id="setup" hidden>
+<p id="setuptext"></p>
+<div class="meter" id="setupmeter" hidden><i id="setupbar"></i></div>
+<button type="button" class="btn ghost" id="download">Download now</button>
+</div>
+<button class="go" id="go" disabled>Make my reel</button>
+<button type="button" class="btn ghost" id="wipe" hidden style="margin-top:12px"></button>
+<button type="button" class="btn ghost" id="quit" hidden style="margin-top:12px">Quit Pehli Reel</button>
+<ul class="plain mute"><li>✓ No account, no upload</li><li>✓ Works offline after the first set-up</li><li>✓ Delete your videos any time</li></ul>
+</section>
+</aside>
+</form>
+</div>
+
+<div id="making" class="making" hidden>
+<section class="card">
+<div class="mute">Time left</div>
+<div class="big" id="left">Working it out…</div>
+<div class="meter" style="margin-top:16px"><i id="bar"></i></div>
+<ul class="stages" id="stages"><li>Preparing your clips</li><li>Listening to every word</li><li>Coaching notes</li><li>Making the reel</li></ul>
+<p class="mute" id="step"></p>
+<small>Keep this app open and the laptop plugged in.</small>
+</section>
+</div>
+
+<div id="result" hidden>
+<h1>Your reel is <span>ready.</span></h1>
+<div class="cols">
+<div>
+<section class="card">
+<div class="phones">
+<figure><video id="before" controls playsinline preload="metadata"></video><figcaption class="mute">Before</figcaption></figure>
+<figure><video id="video" controls playsinline></video><figcaption>After</figcaption></figure>
+</div>
+<div class="actions"><button class="btn" id="save" type="button">Save to my Videos folder</button>
+<button class="btn ghost" id="again" type="button">Make another</button>
+<button class="btn ghost" id="del" type="button">Delete my videos</button></div>
+<p class="mute" id="saved" style="text-align:center"></p>
+<div id="notes" class="mute"></div>
+</section>
+</div>
+<div>
+<section class="card"><h2>Recording coach</h2><div id="coach"></div></section>
+<section class="card">
+<h2>Fix the words</h2>
+<div class="field"><label for="h2">Opening line</label><input id="h2" type="text" maxlength="80"></div>
+<div class="field"><label for="style2">Caption look</label><select id="style2"><option value="story">Story</option><option value="bold">Bold</option><option value="clean">Clean</option><option value="boxed">Boxed</option></select></div>
+<div class="field caps" id="caps"></div>
+<button class="go" id="redo" type="button">Make it again</button>
+</section>
+</div>
+</div>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const pick = name => document.querySelector(`input[name=${name}]:checked`).value;
+let clips = [], job = null, models = {}, dragged = null, asked = 0, redoing = false;
+
+function screen(name){ ['home','making','result'].forEach(id => $(id).hidden = id !== name); scrollTo(0, 0); }
+function warn(text){ $('msg').textContent = text || ''; $('msg').hidden = !text; if (text) scrollTo(0, 0); }
+const span = s => s < 90 ? Math.max(1, Math.round(s / 10)) * 10 + ' sec' : Math.round(s / 60) + ' min';
+
+async function system(){
+  const s = await (await fetch('/system')).json();
+  models = s.models;
+  $('machine').textContent = `${s.os} · ${s.cores} processors · ${s.speed} speed`;
+  $('wipe').hidden = !s.stored;
+  $('wipe').textContent = `Delete all stored videos (${Math.max(1, Math.round(s.stored / 1e6))} MB)`;
+  $('quit').hidden = !s.browser;
+  refresh();
+}
+function add(files){
+  for (const f of [...files].filter(f => f.type.startsWith('video/') || /\.(mp4|mov|m4v|mkv|webm|avi|3gp)$/i.test(f.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, {numeric:true}))) {
+    if (clips.length >= 5) { warn('Up to 5 clips at a time.'); break; }
+    const c = {file:f, url:URL.createObjectURL(f), seconds:null};
+    const probe = el('video'); probe.preload = 'metadata';
+    probe.onloadedmetadata = () => { c.seconds = probe.duration; draw(); };
+    probe.onerror = () => { c.failed = true; draw(); };
+    probe.src = c.url;
+    clips.push(c);
+  }
+  draw();
+}
+function move(from, to){ if (to < 0 || to >= clips.length) return; clips.splice(to, 0, ...clips.splice(from, 1)); draw(); }
+function draw(){
+  $('thumbs').replaceChildren(...clips.map((c, i) => {
+    const t = el('div', 'thumb'); t.draggable = true; t.title = c.file.name;
+    const pic = el('div', 'pic'), v = el('video'); v.muted = true; v.preload = 'metadata'; v.src = c.url + '#t=0.5';
+    pic.append(v, el('span', 'n', i + 1)); if (c.seconds) pic.append(el('span', 'len', Math.round(c.seconds) + 's'));
+    const row = el('div', 'row');
+    [['◀', 'Move earlier', () => move(i, i - 1)], ['✕', 'Remove', () => { URL.revokeObjectURL(c.url); clips.splice(i, 1); draw(); }], ['▶', 'Move later', () => move(i, i + 1)]]
+      .forEach(([label, name, fn]) => { const b = el('button', '', label); b.type = 'button'; b.setAttribute('aria-label', name + ' clip ' + (i + 1)); b.onclick = fn; row.append(b); });
+    t.ondragstart = () => dragged = i; t.ondragover = e => e.preventDefault();
+    t.ondrop = e => { e.preventDefault(); e.stopPropagation(); if (dragged !== null) move(dragged, i); dragged = null; };
+    t.append(pic, row); return t; }));
+  $('orderhint').hidden = clips.length < 2;
+  refresh();
+}
+async function refresh(){
+  const model = $('model').value, missing = models[model] === false;
+  $('setup').hidden = !missing;
+  if (missing && $('setupmeter').hidden) $('setuptext').textContent =
+    `One-time set-up: the speech model (${model === 'small' ? 'about 490 MB' : 'about 1.5 GB'}) is needed. After this it works without internet.`;
+  $('go').disabled = !clips.length || missing;
+  const turn = ++asked;
+  if (!clips.length) { $('eta').textContent = '–'; $('etanote').textContent = 'Add a clip to see the estimate.'; return; }
+  const raw = clips.reduce((n, c) => n + (c.seconds || 0), 0);
+  if (clips.some(c => c.failed)) { $('eta').textContent = '–'; $('etanote').textContent = 'This video cannot be previewed here. The time left appears after you start.'; return; }
+  if (clips.some(c => !c.seconds)) { $('eta').textContent = '…'; $('etanote').textContent = 'Shown once the clip lengths are read.'; return; }
+  const r = await (await fetch(`/estimate?raw=${raw}&clips=${clips.length}&model=${model}&max=${pick('max')}&language=${$('language').value}&reference=${$('reference').files.length}`)).json();
+  if (turn !== asked) return;
+  const low = span(r.low), high = span(r.high);
+  $('eta').textContent = low === high ? 'About ' + low : `${low.replace(high.slice(-4), '')} to ${high}`;
+  $('etanote').textContent = `${raw < 90 ? Math.round(raw) + ' sec' : span(raw)} of raw video.The estimate gets closer after your first reel.`;
+}
+async function fetchModel(){
+  const name = $('model').value;
+  $('download').disabled = true; $('setupmeter').hidden = false; warn('');
+  const r = await fetch('/setup/' + name, {method:'POST'});
+  if (!r.ok) { warn((await r.json()).error); $('download').disabled = false; return; }
+  const tick = async () => {
+    const s = await (await fetch('/setup/' + name)).json();
+    $('setupbar').style.width = s.share * 100 + '%';
+    $('setuptext').textContent = `Downloading the speech model… ${Math.round(s.share * 100)}%`;
+    if (s.state === 'working') return setTimeout(tick, 1000);
+    $('download').disabled = false; $('setupmeter').hidden = true;
+    if (s.state === 'error') { warn('The download stopped. Check the internet and press Download again. It starts over.'); return refresh(); }
+    models[name] = true; refresh();
+  };
+  tick();
+}
+async function poll(){
+  let s;
+  try { s = await (await fetch('/status/' + job)).json(); }
+  catch { warn('Lost contact with the app. Please reopen it.'); return; }
+  if (s.state === 'working') {
+    const stage = /^Listening/.test(s.message) ? 1 : /^Coaching/.test(s.message) ? 2 : /^Making/.test(s.message) ? 3 : 0;
+    [...$('stages').children].forEach((li, i) => li.className = i === stage ? 'now' : i < stage ? 'past' : '');
+    $('step').textContent = s.message;
+    // Never let the bar fall behind the ticked steps. A redo starts at the last step, so it uses time only.
+    const time = s.expected ? (s.elapsed || 0) / s.expected : 0;
+    $('bar').style.width = Math.min(95, Math.max(time, redoing ? 0 : stage / 4) * 100) + '%';
+    if (s.expected) {
+      const done = s.elapsed || 0, left = s.expected - done;
+      $('left').textContent = left > 20 ? 'About ' + span(left) : left > -15 ? 'Almost there' : 'Longer than estimated, still working';
+    }
+    return setTimeout(poll, 1500);
+  }
+  if (s.state === 'error') { screen('home'); warn('It did not work: ' + s.message); return; }
+  show(s.plan);
+}
+function show(p){
+  screen('result');
+  $('video').src = '/reel/' + job + '?v=' + Date.now();
+  $('before').src = '/before/' + job;
+  $('saved').textContent = '';
+  const notes = [...p.notes];
+  if (p.captions.some(c => /[\u0900-\u097F]/.test(c.text))) notes.push('Hindi captions can have wrong words. Check them under "Fix the words" before you post.');
+  $('notes').replaceChildren(...notes.map(n => el('p', '', n)));
+  $('coach').replaceChildren(...p.coach.map(c => {
+    const row = el('div', 'score'), ring = el('div', 'ring'); ring.style.setProperty('--p', c.score); ring.append(el('span', '', c.score));
+    const text = el('div'), list = el('ul');
+    (c.tips.length ? c.tips : ['Good set-up.']).forEach(t => list.append(el('li', '', t)));
+    text.append(el('b', '', 'Clip ' + c.clip), list); row.append(ring, text); return row; }));
+  $('h2').value = p.hook; $('style2').value = p.style;
+  $('caps').replaceChildren(...p.captions.map(c => {
+    const row = el('div', 'cap'), input = el('input'); input.type = 'text'; input.value = c.text;
+    input.setAttribute('aria-label', 'Caption at ' + c.start + ' seconds');
+    row.append(el('small', '', c.start.toFixed(1) + 's'), input); return row; }));
+}
+function working(){
+  warn(''); screen('making'); $('bar').style.width = '0'; $('left').textContent = 'Working it out…'; $('step').textContent = '';
+  [...$('stages').children].forEach(li => li.className = '');
+}
+async function send(url, options, back){
+  redoing = back === 'result';
+  working(); $('step').textContent = 'Reading your files';
+  try {
+    const r = await fetch(url, options), j = await r.json();
+    if (!r.ok) throw new Error(j.error);
+    job = j.id; poll();
+  } catch (e) { screen(back); warn('It did not work: ' + e.message); }
+}
+function release(){ ['video','before'].forEach(id => { $(id).removeAttribute('src'); $(id).load(); }); }
+function reset(){ clips.forEach(c => URL.revokeObjectURL(c.url)); clips = []; $('form').reset(); release(); draw(); screen('home'); system(); }
+
+['before','video'].forEach(id => $(id).addEventListener('play', () => $(id === 'video' ? 'before' : 'video').pause()));
+$('clips').addEventListener('change', e => { add(e.target.files); e.target.value = ''; });
+['dragover','dragleave','drop'].forEach(type => $('drop').addEventListener(type, e => {
+  e.preventDefault(); $('drop').classList.toggle('over', type === 'dragover');
+  if (type === 'drop') add(e.dataTransfer.files); }));
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => e.preventDefault());
+$('form').addEventListener('change', e => { if (e.target.id !== 'clips') refresh(); });
+$('download').addEventListener('click', fetchModel);
+$('wipe').addEventListener('click', async () => {
+  if (!confirm('Delete every uploaded video and reel kept inside the app? Copies saved to your Videos folder stay.')) return;
+  const r = await fetch('/delete-all', {method:'POST'});
+  warn(r.ok && (await r.json()).ok ? 'All stored videos are deleted.' : 'Some videos could not be deleted. Try again in a few seconds.');
+  system();
+});
+$('quit').addEventListener('click', async () => {
+  await fetch('/quit', {method:'POST'});
+  document.body.replaceChildren(el('h1', '', 'Pehli Reel is closed. You can close this tab.'));
+});
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('go').disabled) return;
+  const data = new FormData(), ref = $('reference').files[0];
+  clips.forEach(c => data.append('clips', c.file));
+  if (ref) data.append('reference', ref);
+  // A reference reel decides the speed and look, so the chosen speed is only sent without one.
+  data.append('brief', `${ref ? '' : pick('pace')} ${pick('max')} sec`);
+  if (!ref) data.append('style', pick('style'));
+  ['hook','language','model'].forEach(id => data.append(id, $(id).value));
+  if ($('mirror').checked) data.append('mirror', '1');
+  const size = clips.reduce((n, c) => n + c.file.size, ref ? ref.size : 0);
+  if (size > 2e9) return warn('These files are over 2 GB together. Pick shorter clips.');
+  send('/make', {method:'POST', body:data}, 'home');
+});
+$('save').addEventListener('click', async () => {
+  const r = await fetch('/save/' + job, {method:'POST'});
+  if (!r.ok) return warn('Could not save the reel.');
+  $('saved').textContent = 'Saved: ' + (await r.json()).path;
+});
+$('again').addEventListener('click', reset);
+$('del').addEventListener('click', async () => {
+  if (!confirm('Delete the uploaded videos and this reel from the app? A copy you saved to your Videos folder stays.')) return;
+  release();
+  const r = await fetch('/delete/' + job, {method:'POST'});
+  if (!r.ok) return warn('Could not delete. Try again in a few seconds.');
+  reset(); warn('Your videos are deleted.');
+});
+$('redo').addEventListener('click', () => {
+  release();
+  send('/redo/' + job, {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({hook:$('h2').value, style:$('style2').value, captions:[...$('caps').querySelectorAll('input')].map(i => i.value)})}, 'result');
+});
+system().catch(() => warn('The app engine did not answer. Please reopen the app.'));
+</script>
+</body>
+</html>

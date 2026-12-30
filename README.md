@@ -1,26 +1,41 @@
-# Pehli Reel (test version)
+# Pehli Reel
 
-Turns your raw phone clips into a finished vertical reel with captions. It runs on your own computer; your videos are not uploaded.
+Turns your raw phone clips into a finished vertical (9:16) reel with captions. It runs on your own computer. Your videos are not uploaded anywhere, and no account is needed.
+
+Free and open source under the MIT license.
 
 ## Download
 
-- **[Windows 10 / 11](https://github.com/puneetdatta/pehli-reel/releases/latest/download/PehliReel-windows.zip)**
-- **[Mac, Apple chip (M1 or newer). Intel Macs are not supported](https://github.com/puneetdatta/pehli-reel/releases/latest/download/PehliReel-mac.zip)**
+Ready-made builds are on the [Releases page](../../releases/latest):
 
-## Install
+- **Windows 10 / 11**: `PehliReel-windows.zip`
+- **Mac, Apple chip (M1 or newer)**: `PehliReel-mac.zip`. Intel Macs are not supported.
 
-**Windows**
-1. Download, then right-click the zip and choose **Extract All**.
-2. Open the `PehliReel` folder and run `PehliReel.exe`.
-3. If Windows asks, click **Run**, or **More info > Run anyway**. This test build is not signed.
+Builds are not code-signed. On Windows choose **More info > Run anyway**.
 
-**Mac**
-1. Download and double-click the zip to open it.
-2. Open the `PehliReel` folder and open `PehliReel`.
-3. If macOS blocks it, open **System Settings > Privacy & Security** and click **Open Anyway**.
+## Run from source
 
-Stay online the first time: the app downloads a speech model (about 500 MB). After that it works offline.
+You need Python 3.12 and [FFmpeg](https://ffmpeg.org/download.html) (`ffmpeg` and `ffprobe`) on your PATH.
 
-## Licences
+```powershell
+pip install -r requirements.txt
+python desktop.py
+```
 
-The app runs FFmpeg as a separate program. The FFmpeg build included is under the GNU GPL v3 (see `FFMPEG-LICENSE.txt` in the download). FFmpeg source: https://ffmpeg.org/download.html
+`desktop.py` opens the app in its own window. `server.py` is the local web server behind it, `pipeline.py` does the editing and captions, and `page.html` is the interface.
+
+## Build the app yourself
+
+```powershell
+python build.py
+```
+
+This makes a PyInstaller folder in `~/pehli-reel-build` (override with the `PEHLI_BUILD` environment variable).
+
+## Contributing
+
+Issues and pull requests are welcome. Please open an issue first for larger changes.
+
+## Licenses
+
+Pehli Reel is MIT licensed (see `LICENSE`). Builds bundle FFmpeg, which is a separate program under the GNU GPL v3; see `FFMPEG-LICENSE.txt` in the build and <https://ffmpeg.org>.

@@ -1,0 +1,8 @@
+flask
+werkzeug
+numpy
+opencv-python
+faster-whisper
+huggingface_hub
+pywebview
+pyinstaller
