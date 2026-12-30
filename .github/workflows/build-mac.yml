@@ -1,0 +1,57 @@
+name: build-mac
+
+on:
+  workflow_dispatch:
+    inputs:
+      attach_to_release_tag:
+        description: "Release tag to attach PehliReel-mac.zip to (for example v0.3.0). Leave empty to only keep the zip as a download from this run."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-14   # Apple silicon
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: brew install ffmpeg
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Check the code imports
+        run: python -c "import server, pipeline, estimate; print('imports ok')"
+
+      - name: Build the Mac app
+        env:
+          PEHLI_BUILD: ${{ runner.temp }}/pehli-build
+        run: python build.py
+
+      - name: Show what was built
+        run: |
+          ls -lh "${{ runner.temp }}/pehli-build/PehliReel-mac.zip"
+          unzip -l "${{ runner.temp }}/pehli-build/PehliReel-mac.zip" | tail -n 5
+
+      - name: Keep the zip as a download from this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: PehliReel-mac
+          path: ${{ runner.temp }}/pehli-build/PehliReel-mac.zip
+          if-no-files-found: error
+
+      - name: Attach the zip to the release
+        if: ${{ inputs.attach_to_release_tag != '' }}
+        continue-on-error: true   # if this fails, download the zip from this run and attach it by hand
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ inputs.attach_to_release_tag }}" "${{ runner.temp }}/pehli-build/PehliReel-mac.zip" --clobber --repo "$GITHUB_REPOSITORY"
