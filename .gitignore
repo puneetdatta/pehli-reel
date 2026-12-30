@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+dist/
+build/
+work/
+release/
+*.spec
+.claude/
+# never commit payment, key or user data
+sales.json
+upi-qr.png
+private-key.json
+keys-issued.csv
+*.key
+.env
